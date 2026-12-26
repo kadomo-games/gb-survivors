@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Survivors 聖誕活動 · Christmas · クリスマス</title>
+<meta name="description" content="GB Survivors v0.6.4 聖誕版：新職業聖誕騎士，主畫面換上聖誕裝。">
+<style>
+  :root { --grass: #6fae45; --shell: #cfccc2; --paper: #f4f2ea; --line: #a9a69b; --ink: #23244a; --soft: #5a5c80; --red: #b3203a; --green: #2f7d3b; --night: #1d1f45; }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body { margin: 0; color: var(--ink); font: 400 16px/1.65 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  :lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif; }
+  rt { font-size: 0.6em; font-weight: normal; }
+  img { image-rendering: pixelated; }
+  a { color: inherit; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; color: #fff; }
+  .bar b { font-style: italic; font-size: 18px; margin-right: auto; }
+  .bar button { font: inherit; font-size: 14px; color: #fff; background: none; border: 1.5px solid #8c8fc4; border-radius: 16px; padding: 3px 11px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #fff; color: var(--night); border-color: #fff; }
+  .hero { position: relative; overflow: hidden; text-align: center; color: #fff; padding: 18px 16px 34px;
+          background: radial-gradient(ellipse at 50% 0%, #3a3d86 0%, var(--night) 70%); }
+  .hero h1 { margin: 6px 0 2px; font-size: clamp(30px, 7vw, 48px); letter-spacing: 1px; }
+  .hero p { margin: 0 auto 18px; max-width: 34em; color: #dfe0ff; }
+  .hero .ver { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 10px; background: var(--red); }
+  .shot { width: min(480px, 92vw); border: 6px solid #fff; border-radius: 10px; box-shadow: 0 10px 30px #0008; background: #000; display: block; margin: 0 auto 20px; }
+  .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 22px; border-radius: 26px; background: #fff; color: var(--night); }
+  .btn.go { background: var(--red); color: #fff; }
+  .snow { position: absolute; inset: 0; pointer-events: none; }
+  .snow i { position: absolute; top: -10px; width: 4px; height: 4px; background: #fff; opacity: .8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+  main { background: var(--paper); }
+  section { max-width: 960px; margin: 0 auto; padding: 34px 18px; }
+  section + section { border-top: 2px dashed var(--line); }
+  h2 { margin: 0 0 14px; font-size: 24px; color: var(--red); }
+  .knight { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .knight .card { width: 128px; height: 128px; background: #a9a6d6; border-radius: 10px; flex: none; }
+  .knight .who { flex: 1; min-width: 240px; }
+  .knight h3 { margin: 0; font-size: 26px; }
+  .tags span { display: inline-block; background: var(--night); color: #fff; font-size: 13px; border-radius: 6px; padding: 1px 8px; margin: 4px 6px 4px 0; }
+  ul.skills { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  ul.skills li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; }
+  ul.skills img { width: 100%; border-radius: 6px; margin-bottom: 8px; background: #000; }
+  ul.skills b { font-size: 17px; color: var(--green); }
+  ul.skills span { font-size: 14px; color: var(--soft); }
+  .small { font-size: 13px; color: var(--soft); }
+  ol.steps { padding-left: 1.3em; margin: 0 0 8px; }
+  ol.steps li { margin: 4px 0; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .row figure { margin: 0; text-align: center; font-size: 14px; color: var(--soft); }
+  .row figure img { width: min(320px, 88vw); border-radius: 8px; display: block; margin-bottom: 4px; }
+  .row figure.big img { width: min(480px, 88vw); }
+  footer { color: #c9cbf0; text-align: center; font-size: 13px; padding: 22px 16px 30px; }
+</style>
+</head>
+<body>
+<div class="bar"><b>GB Survivors</b><button data-l="zh">繁體中文</button><button data-l="en">English</button><button data-l="ja">日本語</button></div>
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <span class="ver" data-t="ver"></span>
+  <h1 data-t="hero"></h1>
+  <p data-t="hero2"></p>
+  <img class="shot" id="title" src="media/title_zh.png" alt="" width="480" height="432">
+  <div class="btns"><a class="btn go" href="../" data-t="play"></a><a class="btn" id="guide" href="../wiki/zh/class-xmas.html" data-t="guide"></a></div>
+</header>
+<main>
+<section>
+  <h2 data-t="k_h"></h2>
+  <div class="knight">
+    <img class="card" src="media/portrait.png" alt="">
+    <div class="who"><h3 data-t="name"></h3><div class="tags"><span data-t="c1"></span><span data-t="c2"></span></div><p data-t="k_p"></p></div>
+  </div>
+  <h2 style="margin-top:26px" data-t="sk_h"></h2>
+  <ul class="skills"><li><img src="media/lance.gif" alt="" loading="lazy"><b data-t="s0"></b><span data-t="d0"></span></li><li><img src="media/thrusts.gif" alt="" loading="lazy"><b data-t="s1"></b><span data-t="d1"></span></li><li><img src="media/gift.gif" alt="" loading="lazy"><b data-t="s2"></b><span data-t="d2"></span></li><li><img src="media/parcel.gif" alt="" loading="lazy"><b data-t="s3"></b><span data-t="d3"></span></li><li><img src="media/snow.gif" alt="" loading="lazy"><b data-t="s4"></b><span data-t="d4"></span></li><li><img src="media/ice.gif" alt="" loading="lazy"><b data-t="s5"></b><span data-t="d5"></span></li><li><img src="media/blizzard.gif" alt="" loading="lazy"><b data-t="s6"></b><span data-t="d6"></span></li><li><img src="media/joust.gif" alt="" loading="lazy"><b data-t="s7"></b><span data-t="d7"></span></li></ul>
+  <p class="small" data-t="sk_note"></p>
+</section>
+<section>
+  <h2 data-t="u_h"></h2>
+  <div class="row">
+    <figure class="big"><img src="media/tree.png?v=3" alt=""><figcaption data-t="c_tree"></figcaption></figure>
+    <div style="flex:1;min-width:240px"><ol class="steps"><li data-t="u1"></li><li data-t="u2"></li><li data-t="u3"></li></ol><p class="small" data-t="u_note"></p></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <figure class="gb"><img id="pick" src="media/pick_zh.png" alt=""><figcaption data-t="c_pick"></figcaption></figure>
+    <figure class="gb"><img id="lock" src="media/lock_zh.png" alt=""><figcaption data-t="c_lock"></figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2 data-t="t_h"></h2>
+  <div class="row">
+    <figure><img id="old" src="media/title_old_zh.png" alt=""><span data-t="before"></span></figure>
+    <figure><img id="new" src="media/title_zh.png" alt=""><span data-t="after"></span></figure>
+    <figure><img id="dmg" src="media/title_dmg_zh.png" alt=""><span data-t="dmg"></span></figure>
+  </div>
+  <ul data-t="t_list"></ul>
+  <p><span data-t="more"></span> <a id="guide2" href="../wiki/zh/class-xmas.html" data-t="guide"></a></p>
+</section>
+</main>
+<footer data-t="foot"></footer>
+<script>
+(function () {
+  var T = {"zh": {"title": "GB Survivors 聖誕活動", "ver": "v0.6.4 聖誕版", "lang": "繁體中文", "hero": "聖誕快樂！", "hero2": "新職業「聖誕騎士」登場，主畫面也換上了聖誕裝。", "play": "▶ 立即遊玩", "guide": "聖誕騎士攻略", "k_h": "新職業：聖誕騎士", "k_p": "紅色鎧甲、白色騎槍、綠葉盾牌。長槍往前突刺，貫穿路上所有怪物；禮物、雪球、冰柱、暴風雪都會自己發動。", "sk_h": "八個技能", "sk_note": "名稱和說明都是遊戲裡的文字。", "u_h": "怎麼解鎖", "u1": "每一關都有 2～3 棵聖誕樹。", "u2": "每棵樹都有機會在右邊放一份禮物，難度越高越常出現：簡易 25%、普通 40%、困難 60%、地獄 80%。", "u3": "累計撿到 100 份，聖誕騎士就會加入。任何難度、任何一場撿到的都算，撿到就存檔。", "c_tree": "聖誕樹和右邊的禮物", "c_pick": "撿到時：還差幾份", "c_lock": "職業頁：上鎖的卡片", "u_note": "撿到時畫面上方會顯示還差幾份，職業頁上鎖的卡片也看得到。v0.6.1 已經解鎖的存檔保留聖誕騎士（v0.6.2 起改成 100 份）。", "t_h": "主畫面換上聖誕裝", "before": "更新前（v0.6.0）", "after": "聖誕版（v0.6.1）", "t_list": "<li>飄雪</li><li>標題上掛著彩帶花圈</li><li>白龍戴上聖誕帽</li><li>左邊一棵聖誕樹，右邊一堆禮物</li>", "dmg": "黑白 Game Boy 上也看得到", "more": "每個技能的數值和動畫：", "rel": "更新說明（GitHub）", "foot": "一個人做的免費遊戲，和任天堂沒有關係。", "name": "聖誕騎士", "c1": "長槍往前突刺 貫穿怪物", "c2": "禮物打開才知道效果", "s0": "騎士長槍", "d0": "傷害提高 長槍變粗", "s1": "連續突刺", "d1": "每次多刺一下", "s2": "丟禮物", "d2": "隨機冰凍 緩速 燃燒 爆炸", "s3": "禮物快遞", "d3": "丟大禮物 每級多一個", "s4": "雪球", "d4": "丟扇形雪球 每級多三顆", "s5": "冰爆", "d5": "冰柱穿出地面 最多八根", "s6": "暴風雪", "d6": "每隔幾秒 雪花刮滿畫面", "s7": "騎槍衝鋒", "d7": "舉槍往前衝 途中無敵"}, "en": {"title": "GB Survivors Christmas", "ver": "v0.6.4 Christmas update", "lang": "English", "hero": "Merry Christmas!", "hero2": "A new class, the Christmas Knight, and a title screen dressed for the season.", "play": "▶ Play now", "guide": "Christmas Knight guide", "k_h": "New class: the Christmas Knight", "k_p": "Red plate armour, a white jousting lance and a green leaf shield. His lance thrusts ahead through every monster in its way; presents, snowballs, icicles and the blizzard go off on their own.", "sk_h": "Eight skills", "sk_note": "Names and lines as the game shows them.", "u_h": "How to unlock him", "u1": "Every stage has 2-3 Christmas trees.", "u2": "Each tree may have a present on its right, more often on harder difficulties: 25 % on Easy, 40 % on Normal, 60 % on Hard, 80 % on Hell.", "u3": "Pick up 100 in all and the Christmas Knight joins. Presents from any difficulty and any run count, and are saved at once.", "c_tree": "A tree with its present", "c_pick": "Picked up: how many to go", "c_lock": "The class page: his locked card", "u_note": "When you pick one up the top of the screen shows how many are still missing; his locked card on the class page shows it too. Saves that had him in v0.6.1 keep him (100 presents since v0.6.2).", "t_h": "The title screen in Christmas dress", "before": "Before (v0.6.0)", "after": "Christmas (v0.6.1)", "t_list": "<li>Falling snow</li><li>A garland over the title</li><li>A Santa hat on the white dragon</li><li>A Christmas tree on the left, a pile of presents on the right</li>", "dmg": "On the original Game Boy too", "more": "Numbers and animations of every skill:", "rel": "Release notes (GitHub)", "foot": "A free game made by one person, not related to Nintendo.", "name": "Noel", "c1": "Thrusts a lance", "c2": "Gifts surprise", "s0": "Lance", "d0": "Stronger and thicker lance", "s1": "Thrusts", "d1": "One more thrust each time", "s2": "Presents", "d2": "Freeze, slow, burn or blast by chance", "s3": "Parcel", "d3": "Big gifts fly, one more each level", "s4": "Snowball", "d4": "A fan of three, three more a level", "s5": "Icicles", "d5": "Ice bursts up, eight at most", "s6": "Blizzard", "d6": "Every few seconds a storm of snow", "s7": "Joust", "d7": "Charge ahead without a scratch"}, "ja": {"title": "GB Survivors クリスマス", "ver": "v0.6.4 クリスマス版", "lang": "日本語", "hero": "メリークリスマス！", "hero2": "新しいクラス「クリスマスナイト」が登場。タイトル画面もクリスマスの飾り付け。", "play": "▶ すぐに遊ぶ", "guide": "クリスマスナイトの攻略", "k_h": "新クラス：クリスマスナイト", "k_p": "赤い鎧、白い騎槍、緑の葉の盾。槍で前を突き、通り道のモンスターをすべて貫く。プレゼント、<ruby>雪玉<rt>ゆきだま</rt></ruby>、<ruby>氷柱<rt>こおりばしら</rt></ruby>、<ruby>吹雪<rt>ふぶき</rt></ruby>は自動で出る。", "sk_h": "8つの技", "sk_note": "名前と説明はゲームの中の文章を漢字で書いたもの。名前の上のふりがなはゲームでの表記。", "u_h": "出し方", "u1": "どのステージにもクリスマスツリーが2～3本ある。", "u2": "木の右にプレゼントが置かれることがあり、難しいほどよく出る：<ruby>簡単<rt>かんたん</rt></ruby> 25%、<ruby>普通<rt>ふつう</rt></ruby> 40%、<ruby>難しい<rt>むずかしい</rt></ruby> 60%、<ruby>地獄<rt>じごく</rt></ruby> 80%。", "u3": "合計100個拾うと、クリスマスナイトが仲間になる。どの難易度・どのプレイで拾っても数えられ、すぐセーブされる。", "c_tree": "ツリーとプレゼント", "c_pick": "拾ったとき：あと何個", "c_lock": "職業ページ：ロックされたカード", "u_note": "拾うと画面の上にあと何個かが出る。職業ページのロックされたカードにも出る。v0.6.1で仲間にしたセーブはそのまま（v0.6.2から100個）。", "t_h": "タイトル画面がクリスマスに", "before": "これまで（v0.6.0）", "after": "クリスマス版（v0.6.1）", "t_list": "<li>雪が降る</li><li>タイトルにガーランド</li><li>白いドラゴンがサンタ帽子</li><li>左にクリスマスツリー、右にプレゼントの山</li>", "dmg": "白黒のゲームボーイでも", "more": "技ごとの数値とアニメ：", "rel": "更新のお知らせ（GitHub）", "foot": "一人で作った無料のゲームです。任天堂とは関係ありません。", "name": "クリスマスナイト", "c1": "槍で前を貫く", "c2": "プレゼントは開けてお楽しみ", "s0": "ナイトランス", "d0": "攻撃力アップ、槍が太くなる", "s1": "<ruby>連続突き<rt>れんぞくづき</rt></ruby>", "d1": "一度に突く回数が１回増える", "s2": "プレゼント", "d2": "凍る、遅くなる、燃える、爆発のどれか", "s3": "<ruby>お届け物<rt>おとどけもの</rt></ruby>", "d3": "大きなプレゼントが、レベルごとに１つ増える", "s4": "<ruby>雪玉<rt>ゆきだま</rt></ruby>", "d4": "扇形に投げる、レベルごとに３つ増える", "s5": "<ruby>氷柱<rt>こおりばしら</rt></ruby>", "d5": "地面から氷が出る、最大８本", "s6": "<ruby>吹雪<rt>ふぶき</rt></ruby>", "d6": "数秒ごとに雪が吹き荒れる", "s7": "ランスチャージ", "d7": "槍を構えて突進、その間は無敵"}};
+  var HTML = { zh: 'zh-Hant', en: 'en', ja: 'ja' }, KEY = 'gb-survivors-lang', OWN = 'gb-survivors-lang-own';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var b = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  var q = (location.search.match(/[?&]lang=(zh|en|ja)/) || [])[1];   /* from the wiki's menu */
+  var lang = q ? q : T[get(KEY)] ? get(KEY) : /^zh/i.test(b) ? 'zh' : /^ja/i.test(b) ? 'ja' : 'en';
+  function show() {
+    document.documentElement.lang = HTML[lang]; document.title = T[lang].title;
+    document.querySelectorAll('[data-t]').forEach(function (n) { n.innerHTML = T[lang][n.getAttribute('data-t')]; });
+    document.querySelectorAll('[data-l]').forEach(function (n) { n.setAttribute('aria-pressed', n.getAttribute('data-l') === lang); });
+    document.getElementById('title').src = document.getElementById('new').src = 'media/title_' + lang + '.png';
+    document.getElementById('old').src = 'media/title_old_' + lang + '.png';
+    document.getElementById('dmg').src = 'media/title_dmg_' + lang + '.png';
+    document.getElementById('pick').src = 'media/pick_' + lang + '.png';
+    document.getElementById('lock').src = 'media/lock_' + lang + '.png';
+    document.getElementById('guide').href = document.getElementById('guide2').href = '../wiki/' + lang + '/class-xmas.html';
+  }
+  document.querySelectorAll('[data-l]').forEach(function (n) {
+    n.addEventListener('click', function () { lang = n.getAttribute('data-l'); put(KEY, lang); put(OWN, '1'); show(); });
+  });
+  show();
+  var s = document.getElementById('snow');
+  for (var i = 0; i < 40; i++) {
+    var f = document.createElement('i');
+    f.style.left = (Math.random() * 100) + '%'; f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's'; if (i % 3 === 0) { f.style.width = f.style.height = '2px'; }
+    s.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>

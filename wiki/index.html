@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Survivors Wiki</title>
+<script>
+  // the language last read here, else the game's, else the browser's
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('gb-survivors-wiki-lang') || localStorage.getItem('gb-survivors-lang'); } catch (e) {}
+    if (!/^(zh|en|ja)$/.test(l || '')) {
+      var b = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      l = b.indexOf('zh') === 0 ? 'zh' : b.indexOf('ja') === 0 ? 'ja' : 'en';
+    }
+    location.replace(l + '/index.html' + location.hash);
+  })();
+</script>
+<style>body{font:16px system-ui,sans-serif;background:#6fae45;display:grid;place-content:center;height:100vh;margin:0}a{display:block;margin:8px;padding:10px 20px;background:#cfccc2;border-radius:20px;color:#23244a;text-align:center;text-decoration:none;font-weight:700}</style>
+</head>
+<body>
+<a href="zh/index.html" lang="zh-Hant">繁體中文</a>
+<a href="en/index.html" lang="en">English</a>
+<a href="ja/index.html" lang="ja">日本語</a>
+</body>
+</html>
