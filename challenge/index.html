@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pocket Limit Challenge</title>
+<meta name="claude:search" content="A one-page site for a homebrew challenge: make one game for each Nintendo handheld generation (GB, GBA, NDS, 3DS) that pushes its hardware to the limit. Shows four drawn consoles on a plain charcoal page, then a section per console with its game, status and hardware limits. Retro gaming project roadmap.">
+<meta name="description" content="One game for each Nintendo handheld, built to push the hardware as far as it will go.">
+<meta property="og:title" content="Pocket Limit Challenge">
+<meta property="og:description" content="One game for each Nintendo handheld, built to push the hardware as far as it will go.">
+<meta property="og:image" content="https://kadomo-games.github.io/gb-survivors/challenge/gb-tree.png">
+<meta property="og:url" content="https://kadomo-games.github.io/gb-survivors/challenge/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#e6e4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#1d1d21;color:var(--ink);font:17px/1.6 "Noto Sans","Segoe UI",sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+header>*,section>div,footer>*{max-width:1160px;margin-inline:auto}
+h1{font:400 clamp(36px,7vw,52px)/1.05 "Dela Gothic One","Noto Sans",sans-serif;margin-block:0 14px}
+header p{margin-block:0;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:end;margin-top:clamp(28px,4vw,52px)}
+.row a{color:inherit;text-decoration:none;text-align:center;font-weight:900;line-height:1.35}
+.row svg{display:block;width:100%;height:auto;margin-bottom:12px;transition:transform .2s}
+.row a:hover svg{transform:translateY(-8px)}
+.row .s{font-weight:400;color:#b5b3ac}
+.row small{display:block;font-size:14px;font-weight:700}
+section>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+section:nth-of-type(even)>div>:last-child{order:-1}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.big{grid-column:1/-1}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.15;margin:4px 0 14px}
+section p{margin:0 0 16px;max-width:34em}
+.st{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--a);color:var(--t);font-weight:900;font-size:15px}
+.sys{font-weight:700;margin-left:10px}
+figure{margin:0}
+figure img,figure svg{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated;background:#14121f}
+figcaption{color:#b5b3ac;font-size:14px;margin-top:8px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;border-top:2px solid #77757a;padding-top:14px}
+dt{color:#b5b3ac;font-size:14px;line-height:1.4}dd{margin:0;font-weight:900;font-size:clamp(20px,2.6vw,28px);line-height:1.2}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.classes{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.classes h3{grid-column:1/-1;margin:0}.classes h3{font-size:22px;font-weight:900}.more{aspect-ratio:160/144;border:1px solid #3d3d44;border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;line-height:1.35}.more p{margin:0;font-size:14px;color:#b5b3ac}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:#8a3c5c;color:#fff;font-weight:900;text-decoration:none}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section>div{border-top:1px solid #3d3d44;padding-top:clamp(32px,5vw,72px)}
+section{padding-block:0 clamp(32px,5vw,72px)}
+section,.row{--a:#35353c;--t:#d2d0c9}
+#gb{--a:#8a3c5c;--t:#fff}#gba{--a:#5c5973;--t:#fff}
+footer{color:#a5a39d;padding-block:0 40px;font-size:15px}footer p{margin-block:0}
+@media(max-width:720px){section>div{grid-template-columns:minmax(0,1fr)}section:nth-of-type(even)>div>:last-child{order:0}}
+@media(max-width:560px){.classes{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row svg{transition:none}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5b6273"/><stop offset="1" stop-color="#c9bcae"/></linearGradient>
+<symbol id="map" viewBox="0 0 256 192"><path fill="#7c8479" d="M0 0h256v192H0z"/><path d="M-10 202 266-10" stroke="#9aa7ab" stroke-width="20" transform="matrix(-1 0 0 1 256 0)"/><g fill="none" stroke="#c9c4b5" stroke-width="13"><path d="M28 164V28h200M28 164h200V28M28 164 228 28"/></g><g fill="#5f675d"><circle cx="82" cy="68" r="13"/><circle cx="104" cy="52" r="9"/><circle cx="172" cy="126" r="14"/><circle cx="150" cy="140" r="9"/></g><path fill="#50596e" d="M10 146h36v36H10z"/><path fill="#8e4454" d="M210 10h36v36h-36z"/><g fill="#50596e"><circle cx="28" cy="88" r="6"/><circle cx="92" cy="121" r="6"/><circle cx="118" cy="164" r="6"/></g><g fill="#8e4454"><circle cx="142" cy="28" r="6"/><circle cx="148" cy="82" r="6"/><circle cx="228" cy="100" r="6"/></g></symbol>
+<symbol id="lane" viewBox="0 0 256 192"><path fill="#868d82" d="M0 0h256v192H0z"/><path fill="#cbc6b8" d="M0 192 168 0h76L92 192z"/><path fill="#666e64" d="m18 88 24-50 24 50zM44 66l20-42 20 42zM186 168l26-54 26 54zM216 134l18-38 18 38z"/><g><ellipse cx="198" cy="58" rx="27" ry="9" fill="#a29d8f"/><path fill="#8c93a8" d="M182 54V18h32v36z"/><path fill="#686f86" d="M200 54V18h14v36z"/><path fill="#8e4454" d="m176 20 22-18 22 18z"/></g><g fill="#50596e"><path d="m72 146 8-16 8 16zM94 158l8-16 8 16zM64 172l8-16 8 16z"/></g><g fill="#8e4454"><path d="m154 74 8-16 8 16zM172 86l8-16 8 16z"/></g><ellipse cx="116" cy="124" rx="17" ry="6" fill="#a29d8f"/><path fill="#50596e" d="m102 122 14-34 14 34z"/><path fill="#3d4456" d="m116 88 14 34h-14z"/><circle cx="116" cy="83" r="9" fill="#e3d8ca"/><path d="m128 108 22-20" stroke="#fff" stroke-width="5"/><g fill="none" stroke="#fff" stroke-width="3"><ellipse cx="152" cy="106" rx="15" ry="7"/></g><g fill="#1b1630"><rect x="6" y="160" width="26" height="26" rx="4"/><rect x="36" y="160" width="26" height="26" rx="4"/></g><circle cx="19" cy="173" r="8" fill="#d8c48a"/><path fill="#a9babd" d="m49 164 8 17H41z"/></symbol>
+<symbol id="beast" viewBox="0 0 400 240"><path fill="url(#sky)" d="M0 0h400v240H0z"/><circle cx="316" cy="118" r="32" fill="#e6dfd0"/><path fill="#8d8a93" d="m0 178 70-58 52 42 66-70 72 76 58-40 82 54v58H0z"/><path fill="#3a3843" d="M84 240c0-36 10-50 8-82-2-44 34-92 88-98 12-22 34-36 58-32 30 4 46 24 48 46l26 14-4 16-36 8c-4 22-12 30-6 60l12 68h-50l-10-48c-18 8-36 8-52 2l-10 46z"/><path fill="#565362" d="M92 158c-2-44 34-92 88-98 12-22 34-36 58-32-22 6-34 20-38 42-52 4-84 40-88 92z"/><path fill="#f3e7c9" d="M232 32c-4-16 4-26 18-30-4 12 2 22 12 32zM262 42c4-12 14-18 26-18-8 8-8 16-4 26z"/><circle cx="270" cy="70" r="6" fill="#dfe6e6"/><path fill="#7f8578" d="M104 122c10-22 26-38 46-48l8 12c-20 8-34 24-42 42z"/><path d="M170 62c-6 34-10 62-4 96" fill="none" stroke="#e9d9a8" stroke-width="2"/><g fill="#a8505a"><circle cx="164" cy="120" r="5"/><path d="M160 124h9l3 15h-14z"/></g><g fill="#d8c48a"><circle cx="196" cy="53" r="4"/><path d="M192 56h8l2 12h-11z"/></g><path fill="#1b1630" d="M0 222c70-16 130-6 210 0s130-6 190-12v30H0z"/><g fill="#a9babd"><circle cx="338" cy="196" r="5"/><path d="M334 200h9l2 15h-13z"/></g></symbol>
+</defs></svg>
+
+<header>
+<h1>Pocket Limit Challenge</h1>
+<p>One game for each Nintendo handheld, built to push the hardware as far as it will go.</p>
+<nav class="row" aria-label="The four handhelds">
+<a href="#gb"><svg viewBox="0 0 200 320" aria-hidden="true"><path fill="#a8a59a" d="M8 12h192v268q0 40-40 40H8z"/><path fill="#dedbd0" d="M0 8q0-8 8-8h176q8 0 8 8v264q0 40-40 40H8q-8 0-8-8z"/><path d="M0 20h192" stroke="#b5b2a6" stroke-width="2"/><path fill="#5d5f70" d="M16 34h160v108q0 22-22 22H24q-8 0-8-8z"/><image href="gb-title.png" x="31" y="42" width="128" height="115" style="image-rendering:pixelated"/><circle cx="23" cy="82" r="3.5" fill="#a8505a"/><path fill="#26242c" d="M36 196h18v18h18v18H54v18H36v-18H18v-18h18z"/><g fill="#8a3c5c"><circle cx="124" cy="224" r="14"/><circle cx="160" cy="208" r="14"/></g><g stroke="#8d8b86" stroke-width="7" stroke-linecap="round"><path d="m60 282 18-8M90 282l18-8"/></g><path d="m130 296 14-26m-2 26 14-26m-2 26 14-26" stroke="#a8a59a" stroke-width="5" stroke-linecap="round"/></svg>GB<small>2026</small><small class="s">Finished</small></a>
+<a href="#gba"><svg viewBox="0 0 320 190" aria-hidden="true"><path id="g" fill="#4b495e" d="M44 16q116-22 232 0 38 6 42 50 6 60-12 96-8 18-34 20-112 14-224 0-26-2-34-20Q-4 126 2 66q4-44 42-50z"/><path fill="#77748f" d="M44 8q116-16 232 0 38 6 42 50 6 60-12 96-8 18-34 20-112 14-224 0-26-2-34-20Q-4 118 2 58 6 14 44 8z"/><rect x="74" y="20" width="172" height="134" rx="12" fill="#1b1630"/><image href="gba-rocks.gif" x="85" y="33" width="150" height="100" style="image-rendering:pixelated"/><path fill="#d9d7e6" d="M31 58h14v14h14v14H45v14H31V86H17V72h14z"/><g fill="#d9d7e6"><circle cx="269" cy="88" r="12"/><circle cx="297" cy="74" r="12"/></g><g fill="#565369"><circle cx="58" cy="122" r="5"/><circle cx="58" cy="140" r="5"/></g></svg>GBA<small>2027</small><small class="s">In development</small></a>
+<a href="#nds"><svg viewBox="0 0 260 300" aria-hidden="true"><rect x="4" y="8" width="256" height="292" rx="18" fill="#a9afba"/><rect width="256" height="142" rx="16" fill="#eef0f3"/><rect y="150" width="256" height="144" rx="16" fill="#eef0f3"/><path fill="#c5cad3" d="M22 138h212v16H22z"/><g fill="#1b1630"><rect x="53" y="12" width="150" height="116" rx="5"/><rect x="53" y="164" width="150" height="116" rx="5"/></g><use href="#map" x="60" y="19" width="136" height="102"/><use href="#lane" x="60" y="171" width="136" height="102"/><path fill="#aeb4bf" d="M21 196h10v10h10v10H31v10H21v-10H11v-10h10z"/><g fill="#aeb4bf"><circle cx="230" cy="194" r="7"/><circle cx="230" cy="226" r="7"/><circle cx="215" cy="210" r="7"/><circle cx="245" cy="210" r="7"/><circle cx="18" cy="70" r="3"/><circle cx="28" cy="70" r="3"/><circle cx="228" cy="70" r="3"/><circle cx="238" cy="70" r="3"/></g></svg>NDS<small>Year TBA</small><small class="s">Concept</small></a>
+<a href="#n3ds"><svg viewBox="0 0 270 290" aria-hidden="true"><rect x="4" y="8" width="266" height="282" rx="16" fill="#4d5d61"/><rect width="266" height="136" rx="14" fill="#7f9498"/><rect y="144" width="266" height="138" rx="14" fill="#7f9498"/><path fill="#5d7175" d="M24 132h218v16H24z"/><rect x="10" y="8" width="246" height="120" rx="8" fill="#14121f"/><use href="#beast" x="38" y="15" width="190" height="106" /><rect x="66" y="154" width="134" height="104" rx="5" fill="#14121f"/><path fill="#3a3843" d="M72 160h122v92H72z"/><path fill="none" stroke="#dfe6e6" stroke-width="3" d="M92 236q0-56 44-58 10-14 24-6l10 14-14 8 4 42"/><circle cx="120" cy="196" r="5" fill="#a8505a"/><circle cx="146" cy="178" r="5" fill="#d8c48a"/><circle cx="34" cy="182" r="16" fill="#5d7175"/><circle cx="34" cy="180" r="12" fill="#d8e6e8"/><path fill="#d8e6e8" d="M29 214h10v9h9v10h-9v9H29v-9h-9v-10h9z"/><g fill="#d8e6e8"><circle cx="233" cy="174" r="8"/><circle cx="233" cy="210" r="8"/><circle cx="215" cy="192" r="8"/><circle cx="251" cy="192" r="8"/></g><path fill="#5d7175" d="M259 64h5v40h-5z"/></svg>3DS<small>Year TBA</small><small class="s">Concept</small></a>
+</nav>
+</header>
+
+<main>
+<section id="gb"><div><div>
+<span class="st">Finished</span><span class="sys">Game Boy / Game Boy Color, 2026</span>
+<h2>GB Survivors</h2>
+<p>A survivors game on an 8-bit handheld: crowds of monsters, automatic attacks and 75 bosses, each with its own moves. Eight classes, three worlds and 15 maps, all in a 1 MB cartridge.</p>
+<a class="go" href="https://kadomo-games.github.io/gb-survivors/">Play online</a>
+<dl><div><dt>CPU</dt><dd>4.19 MHz</dd></div><div><dt>Main RAM (original GB)</dt><dd>8 KB</dd></div><div><dt>Sprites on screen at once</dt><dd>40</dd></div></dl>
+</div><div class="shots"><figure class="big"><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-tree.png"><img src="gb-tree.gif" alt="The hero dodges the reaching arms of a huge tree with a face while lightning strikes it" width="160" height="144" loading="lazy"></picture><figcaption>Ancient Tree, boss of the grassland</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-build.png"><img src="gb-build.gif" alt="Six sliders that trade one strength for another" width="160" height="144" loading="lazy"></picture><figcaption>Build sliders</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-relics.png"><img src="gb-relics.gif" alt="A shop page where relics are bought and carried" width="160" height="144" loading="lazy"></picture><figcaption>32 relics to find</figcaption></figure></div><div class="classes"><h3>Every class fights its own way</h3><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-hero.png"><img src="gb-hero.gif" alt="Hero with a sword and lightning in the grassland" width="160" height="144" loading="lazy"></picture><figcaption>Hero</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-mage.png"><img src="gb-mage.gif" alt="Mage throws fireballs in the catacombs" width="160" height="144" loading="lazy"></picture><figcaption>Mage</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-priest.png"><img src="gb-priest.gif" alt="Priest inside a ring of light on the ice" width="160" height="144" loading="lazy"></picture><figcaption>Priest</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-monk.png"><img src="gb-monk.gif" alt="Monk punches with giant fists on a sky island" width="160" height="144" loading="lazy"></picture><figcaption>Monk</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-paladin.png"><img src="gb-paladin.gif" alt="Paladin surrounded by shields in the demon castle" width="160" height="144" loading="lazy"></picture><figcaption>Paladin</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-archer.png"><img src="gb-archer.gif" alt="Archer shoots arrows on the beach" width="160" height="144" loading="lazy"></picture><figcaption>Archer</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gb-rogue.png"><img src="gb-rogue.gif" alt="Rogue throws knives in the desert" width="160" height="144" loading="lazy"></picture><figcaption>Rogue</figcaption></figure><div class="more"><strong>One more class to unlock</strong><p>Fights recorded by the game&#39;s test autoplayer with boosted skills.</p></div></div></div></section>
+
+<section id="gba"><div><div>
+<span class="st">In development</span><span class="sys">Game Boy Advance, 2027</span>
+<h2>LINKBLADE</h2>
+<p>Fast action in the style of Mega Man Zero, plus four-player link, bullet hell and loot. The link cable carries only button presses and all four consoles work out the same result, so more bullets never means more data.</p>
+<p>Combat, loot, the skill tree and boss fights are playable now. Four-player link is still to come.</p>
+<dl><div><dt>CPU</dt><dd>16.78 MHz</dd></div><div><dt>Main RAM</dt><dd>288 KB</dd></div><div><dt>Link data per player, per frame</dt><dd>16 bytes</dd></div></dl>
+</div><div class="shots"><figure class="big"><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-team.png"><img src="gba-team.gif" alt="Four heroes jump and fight through a stage together" width="240" height="160"></picture><figcaption>Four heroes in one stage (editor playtest, link cable play not built yet)</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-rocks.png"><img src="gba-rocks.gif" alt="Rocks fall around Behemoth while the hero fires back" width="240" height="160"></picture><figcaption>Falling rocks in the Behemoth fight</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-timing.png"><img src="gba-timing.gif" alt="A ring closes in on Behemoth around an A button" width="240" height="160"></picture><figcaption>Hit A as the ring closes to counter</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-loot.png"><img src="gba-loot.gif" alt="An enemy drops a ring under a purple light beam" width="240" height="160"></picture><figcaption>Rare drops with random stats</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-level.png"><img src="gba-level.gif" alt="A golden beam with the words Level up" width="240" height="160"></picture><figcaption>Level up mid-fight</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-bag.png"><img src="gba-bag.gif" alt="Equipment menu comparing shields and rings" width="240" height="160"></picture><figcaption>Gear and bag</figcaption></figure><figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="gba-tree.png"><img src="gba-tree.gif" alt="Skill tree menu, learning new moves" width="240" height="160"></picture><figcaption>Skill tree with 21 slots</figcaption></figure></div></div></section>
+
+<section id="nds"><div><div>
+<span class="st">Concept</span><span class="sys">Nintendo DS, year TBA</span>
+<h2>Dual-screen 3v3 MOBA</h2>
+<p>Tap the lower screen with the stylus to move and cast, while the upper screen always shows the whole map. Six consoles play over local wireless, with heroes, minions and towers all in 3D.</p>
+<p>The hard part: about 2,048 polygons per frame, shared by six heroes and every wave of minions.</p>
+<dl><div><dt>Main CPU</dt><dd>67 MHz</dd></div><div><dt>Main RAM</dt><dd>4 MB</dd></div><div><dt>Polygons per frame</dt><dd>~2,048</dd></div></dl>
+</div><figure><svg viewBox="0 0 256 192" role="img" aria-label="Concept for the NDS lower screen: a hero and minions push a lane towards a tower"><use href="#lane"/></svg><figcaption>Concept art, lower screen</figcaption></figure></div></section>
+
+<section id="n3ds"><div><div>
+<span class="st">Concept</span><span class="sys">Nintendo 3DS, year TBA</span>
+<h2>Four-player giant climb</h2>
+<p>The boss is the level. Four players climb a giant beast that walks, shakes and rolls over, hitting weak points on the way up. Glasses-free 3D shows how far down the ground is.</p>
+<p>The hard part: every frame is drawn twice, once per eye, and players must be able to stand anywhere on a moving beast.</p>
+<dl><div><dt>Dual-core CPU</dt><dd>268 MHz</dd></div><div><dt>Main RAM</dt><dd>128 MB</dd></div><div><dt>Views drawn per frame</dt><dd>2</dd></div></dl>
+</div><figure><svg viewBox="0 0 400 240" role="img" aria-label="Concept for the 3DS upper screen: two players climb a giant beast while one stands on the ground"><use href="#beast"/></svg><figcaption>Concept art, upper screen</figcaption></figure></div></section>
+</main>
+
+<footer><p>A personal homebrew project, not affiliated with Nintendo. Game Boy, Nintendo DS and Nintendo 3DS are trademarks of Nintendo.</p></footer>
+</body></html>
